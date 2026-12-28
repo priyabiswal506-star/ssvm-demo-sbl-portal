@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSVM Sambalpur — 4 Portals UI</title>
+  <style>
+    :root {
+      --bg: #f6efe3;
+      --surface: #fbf7f0;
+      --card: #ffffff;
+      --ink: #1e1916;
+      --muted: #675d55;
+      --saffron: #d65a00;
+      --saffron-soft: #fff2e6;
+      --maroon: #6e1118;
+      --maroon-dark: #4f090f;
+      --gold: #e59a00;
+      --border: #e8dccb;
+      --ok-bg: #e4f4ea;
+      --ok-ink: #17663a;
+      --warn-bg: #fde9e8;
+      --warn-ink: #a61b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0 0 82px;
+    }
+    /* Portal Switcher (Demo Only) */
+    .demo-bar {
+      background: var(--maroon-dark);
+      color: #fff;
+      padding: 8px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      align-items: center;
+    }
+    .demo-bar a {
+      color: #ffd97d;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+    .role-chip {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: transparent;
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .role-chip.active {
+      background: var(--gold);
+      color: #1b140d;
+      border-color: var(--gold);
+    }
+
+    /* Sticky Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header.saffron { background: var(--saffron); color: #fff; border-bottom: none; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--maroon); color: #ffd97d;
+      display: grid; place-items: center; font-size: 10px; font-weight: 800; flex-shrink: 0;
+    }
+    .h-title { font-size: 13px; font-weight: 800; line-height: 1.15; }
+    .h-sub { font-size: 11px; color: var(--muted); }
+    header.saffron .h-sub { color: #ffe7d1; }
+
+    main { max-width: 480px; margin: 0 auto; padding: 12px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .maroon-card {
+      background: linear-gradient(180deg, var(--maroon), var(--maroon-dark));
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .profile-row { display: flex; gap: 11px; align-items: center; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #e5d8c8; color: var(--maroon);
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; flex-shrink: 0;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+    .gold-btn, .saffron-btn {
+      width: 100%; margin-top: 10px; border: none; border-radius: 10px;
+      font-weight: 800; font-size: 12px; padding: 11px; cursor: pointer;
+    }
+    .gold-btn { background: var(--gold); color: #1b140d; }
+    .saffron-btn { background: var(--saffron); color: #fff; }
+    .outline-btn {
+      width: 100%; background: #fff; color: var(--warn-ink);
+      border: 1px solid #e39b9b; border-radius: 10px; padding: 10px;
+      font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .tile {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px; cursor: pointer;
+    }
+    .tile-title { font-size: 12px; font-weight: 800; }
+    .tile-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px; gap: 8px;
+    }
+    .row:last-child { border-bottom: none; }
+    .pills { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
+    .pill {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--saffron); color: #fff; border-color: var(--saffron); }
+    .date-box {
+      width: 44px; border-radius: 8px; border: 1px solid var(--border);
+      text-align: center; overflow: hidden; flex-shrink: 0;
+    }
+    .date-m { background: var(--maroon); color: #fff; font-size: 9px; font-weight: 800; padding: 2px; }
+    .date-d { font-size: 14px; font-weight: 800; padding: 3px; background: #fff; }
+    .toggle-btn {
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      background: var(--ok-bg); color: var(--ok-ink);
+    }
+    .toggle-btn.off { background: var(--warn-bg); color: var(--warn-ink); }
+    .switch {
+      width: 40px; height: 22px; border-radius: 999px; background: #269955;
+      position: relative; border: none; cursor: pointer; flex-shrink: 0;
+    }
+    .switch::after {
+      content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+      position: absolute; top: 2px; right: 2px; transition: 0.15s;
+    }
+    .switch.off { background: #c7bfb4; }
+    .switch.off::after { right: 20px; }
+    .footer-box {
+      background: var(--maroon); color: #fff; border-radius: 12px;
+      padding: 13px; font-size: 11px; margin-top: 10px;
+    }
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%; padding: 9px 10px; border-radius: 8px;
+      border: 1px solid var(--border); font-size: 12px; background: #fff; margin-top: 6px;
+    }
+
+    /* Fixed Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px 10px;
+    }
+    .bnav {
+      background: none; border: none; font-size: 10px; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      cursor: pointer; padding-top: 4px;
+    }
+    .bnav.active { color: var(--saffron); font-weight: 800; border-top: 2px solid var(--saffron); }
+    .toast {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; display: none; z-index: 40; white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <a href="index.html">← Web</a>
+    <button class="role-chip active" data-role="parent">Parent</button>
+    <button class="role-chip" data-role="acharya">Acharya</button>
+    <button class="role-chip" data-role="principal">Principal</button>
+    <button class="role-chip" data-role="admin">Super Admin</button>
+  </div>
+
+  <header id="topBar">
+    <div class="logo">SSVM</div>
+    <div>
+      <div class="h-title" id="topTitle">SARASWATI SHISHU VIDYA MANDIR</div>
+      <div class="h-sub" id="topSub">PARENT PORTAL • SAMBALPUR</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PARENT PORTAL ================= -->
+    <section class="screen active" data-p="parent" data-s="home" data-title="SARASWATI SHISHU VIDYA MANDIR" data-sub="PARENT PORTAL • SAMBALPUR">
+      <div class="card profile-row">
+        <div class="avatar">AP</div>
+        <div>
+          <strong>Aayush Kumar Pradhan</strong>
+          <div class="h-sub">Class: VIII-A | Roll No: 12 | SSVM-2021-4502</div>
+        </div>
+      </div>
+      <div class="maroon-card">
+        <div style="font-size:12px;font-weight:800;color:#ffd27d;">TERM-II SCHOOL FEES DUE</div>
+        <div style="font-size:12px;margin-top:4px;">Amount: ₹2,400 • Last Date: 10 Jan 2027</div>
+        <button class="gold-btn" onclick="openScreen('parent','fee')">PAY ONLINE NOW →</button>
+      </div>
+      <div class="grid2">
+        <div class="tile"><div class="tile-title">Attendance</div><div class="tile-sub">94.2% • Present Today</div></div>
+        <div class="tile"><div class="tile-title">Fee Status</div><div class="tile-sub">₹2,400 Pending</div></div>
+        <div class="tile"><div class="tile-title">Academic Rank</div><div class="tile-sub">Grade A1 • 2nd in Class</div></div>
+        <div class="tile"><div class="tile-title">Daily Diary</div><div class="tile-sub">2 Pending Homeworks</div></div>
+      </div>
+      <div class="grid2">
+        <div class="tile" onclick="openScreen('parent','fee')"><div class="tile-title">Online Fee Payment</div><div class="tile-sub">Pay fees & receipts</div></div>
+        <div class="tile" onclick="openScreen('parent','academics')"><div class="tile-title">Events & Highlights</div><div class="tile-sub">Calendar & helpline</div></div>
+        <div class="tile" onclick="toast('Report cards opened')"><div class="tile-title">Report Cards</div><div class="tile-sub">Term exam marks</div></div>
+        <div class="tile" onclick="openScreen('parent','notices')"><div class="tile-title">Notice & Circulars</div><div class="tile-sub">School notifications</div></div>
+      </div>
+      <div class="card">
+        <strong>Today's Schedule & Announcements</strong>
+        <div class="h-sub" style="margin-top:4px;">• Saraswati Puja Prep meeting at 12:30 PM</div>
+        <div class="h-sub">• Science Lab assignment due tomorrow</div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="parent" data-s="fee" data-title="ONLINE FEE PAYMENT" data-sub="SSVM, SAMBALPUR • AAYUSH (VIII-A)" data-saffron="1">
+      <div class="card">
+        <div class="tile-title" style="margin-bottom:4px;">Due Fee Summary (Term-II)</div>
+        <div class="row"><span>Tuition Fee (Nov - Jan)</span><strong>₹1,500</strong></div>
+        <div class="row"><span>Computer & Science Lab Fee</span><strong>₹500</strong></div>
+        <div class="row"><span>Annual Exam & Cultural Fund</span><strong>₹400</strong></div>
+        <div class="row"><strong>Total Due Amount</strong><strong>₹2,400</strong></div>
+        <div class="row"><span>Due Date</span><strong>10 Jan 2027</strong></div>
+      </div>
+      <div class="card">
+        <div class="tile-title">Select Payment Method</div>
+        <div class="row"><span>Pay via UPI App (GPay / PhonePe)</span><span class="badge-ok">Selected</span></div>
+        <div class="row"><span>Debit / Credit Card</span><span>RuPay, Visa</span></div>
+        <div class="row"><span>Net Banking</span><span>All Banks</span></div>
+        <button class="saffron-btn" onclick="toast('Razorpay Checkout: ₹2,400 (School Ledger)')">PAY ₹2,400 SECURELY</button>
+      </div>
+      <div class="card">
+        <div class="tile-title" style="margin-bottom:4px;">Recent Payment History</div>
+        <div class="row"><span>Term-I Fee (₹2,400)</span><span class="badge-ok">PAID</span></div>
+        <div class="row"><span>Admission & Session (₹3,500)</span><span class="badge-ok">PAID</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="parent" data-s="academics" data-title="SARASWATI SHISHU VIDYA MANDIR" data-sub="EVENTS, CAMPUS & HELPLINE">
+      <div class="card">
+        <div class="tile-title" style="margin-bottom:8px;">Upcoming Events & School Calendar</div>
+        <div class="row"><div style="display:flex;gap:8px;"><div class="date-box"><div class="date-m">JAN</div><div class="date-d">12</div></div><div><strong>Annual Saraswati Puja</strong><div class="h-sub">8:30 AM • Traditional uniform</div></div></div></div>
+        <div class="row"><div style="display:flex;gap:8px;"><div class="date-box"><div class="date-m">JAN</div><div class="date-d">20</div></div><div><strong>Class Nursery to X Final Exam Dates</strong><div class="h-sub">Timetable on notice board</div></div></div></div>
+        <div class="row"><div style="display:flex;gap:8px;"><div class="date-box"><div class="date-m">FEB</div><div class="date-d">10</div></div><div><strong>Annual Sports Meet & Yoga Day</strong><div class="h-sub">Inter-house competitions</div></div></div></div>
+      </div>
+      <div class="card">
+        <div class="tile-title">Quick Helpline & Teacher Contacts</div>
+        <div class="row"><span>Class Teacher (S. Mishra Acharya)</span><strong onclick="toast('Calling Class Teacher...')">Call</strong></div>
+        <div class="row"><span>School Office</span><strong>0663-2400123</strong></div>
+        <div class="row"><span>Transport (Route 4)</span><strong>+91 94371 23456</strong></div>
+      </div>
+      <div class="card" style="background:#fff6e5;">
+        <strong>Thought of the Day (Prerana)</strong>
+        <div class="h-sub" style="margin-top:4px;">“संस्कृति और संस्कार ही जीवन का मूल आधार हैं।”</div>
+      </div>
+      <div class="footer-box">
+        <strong>SARASWATI SHISHU VIDYA MANDIR</strong><br>
+        Affiliated to Shiksha Vikas Samiti, Odisha (BSE Odisha)
+      </div>
+    </section>
+
+    <section class="screen" data-p="parent" data-s="notices" data-title="NOTIFICATIONS & CIRCULARS" data-sub="SSVM, SAMBALPUR • CLASS VIII-A (ROLL 12)">
+      <div class="pills">
+        <button class="pill active">All (12)</button>
+        <button class="pill">School Notices</button>
+        <button class="pill">Exam Circulars</button>
+        <button class="pill">Events & Holidays</button>
+      </div>
+      <div class="card"><div class="row"><div style="display:flex;gap:8px;"><div class="date-box"><div class="date-m">JAN</div><div class="date-d">12</div></div><div><strong>Annual Saraswati Puja & Cultural Meet</strong><div class="h-sub">Puja starts at 8:30 AM. Prasadam at 11:30 AM.</div></div></div></div></div>
+      <div class="card"><div class="row"><div style="display:flex;gap:8px;"><div class="date-box"><div class="date-m">JAN</div><div class="date-d">05</div></div><div><strong>Class X (Matric) Test Exam Schedule</strong><div class="h-sub">Starts 15 Jan 2027 • PDF Attached</div></div></div></div></div>
+      <div class="card"><div class="row"><div style="display:flex;gap:8px;"><div class="date-box"><div class="date-m">DEC</div><div class="date-d">28</div></div><div><strong>Winter Vacation & Reopening</strong><div class="h-sub">Closed 29 Dec–2 Jan. Reopens 3 Jan 2027.</div></div></div></div></div>
+      <div class="card"><div class="row"><div style="display:flex;gap:8px;"><div class="date-box"><div class="date-m">DEC</div><div class="date-d">20</div></div><div><strong>Term-II Fees Due Reminder</strong><div class="h-sub">Clear ₹2,400 by 10 Jan 2027.</div></div></div></div></div>
+    </section>
+
+    <section class="screen" data-p="parent" data-s="profile" data-title="STUDENT & PARENT PROFILE" data-sub="SSVM, SAMBALPUR, ODISHA">
+      <div class="card profile-row">
+        <div class="avatar">AP</div>
+        <div>
+          <strong>Aayush Kumar Pradhan</strong>
+          <div class="h-sub">Class: VIII-A | Roll No: 12 | SSVM-2021-4502</div>
+          <span class="badge-ok">Active Student</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="h-sub">Father: Manoj Kumar Pradhan • Mother: Sunita Pradhan</div>
+        <div class="h-sub">DOB: 14 May 2012 | Blood Group: B+</div>
+        <div class="h-sub">Emergency: +91 98765 43210</div>
+        <div class="h-sub">Address: Plot 24, Sakhipara, Sambalpur, Odisha</div>
+      </div>
+      <div class="card">
+        <div class="row"><span>School Bus / Transport</span><span>Route 4</span></div>
+        <div class="row"><span>Academic Documents</span><span>Birth Cert, TC</span></div>
+        <div class="row"><span>Portal Plan</span><span class="badge-ok">₹599 + ₹99/mo</span></div>
+        <div class="row"><span>Help & Support</span><span>0663-2400123</span></div>
+      </div>
+      <button class="outline-btn" onclick="location.href='index.html'">Sign Out / Switch Student</button>
+    </section>
+
+    <!-- ================= ACHARYA PORTAL ================= -->
+    
+    <section class="screen" data-p="acharya" data-s="home" data-title="ACHARYA PORTAL" data-sub="Srikanta Mishra • Class Teacher: VIII-A">
+      <div class="card profile-row">
+        <div class="avatar">SM</div>
+        <div>
+          <strong>Srikanta Mishra</strong>
+          <div class="h-sub">Emp ID: SSVM-T-104 • Sanskrit & Social Science</div>
+        </div>
+      </div>
+      <div class="maroon-card">
+        <div style="font-size:12px;font-weight:800;color:#ffd27d;">PENDING MARKS ENTRY</div>
+        <div style="font-size:12px;margin-top:4px;">Unit Test-II Marks • Class VIII-A (Sanskrit) • Due 30 Dec</div>
+        <button class="gold-btn" onclick="openScreen('acharya','marks')">ENTER MARKS NOW →</button>
+      </div>
+      <div class="grid2">
+        <div class="tile" onclick="openScreen('acharya','attendance')"><div class="tile-title">38 / 41 Present</div><div class="tile-sub">Submitted ✓</div></div>
+        <div class="tile"><div class="tile-title">4 Periods Today</div><div class="tile-sub">Next: Class IX-B</div></div>
+        <div class="tile"><div class="tile-title">Daily Diary</div><div class="tile-sub">2 Assignments Posted</div></div>
+        <div class="tile"><div class="tile-title">Parent Queries</div><div class="tile-sub">3 New Messages</div></div>
+      </div>
+      <div class="card">
+        <div class="tile-title" style="margin-bottom:6px;">Pending Leave Applications (2)</div>
+        <div class="row"><span>Amit Kumar Das (Medical)</span><button class="toggle-btn" onclick="toast('Leave Approved')">Approve</button></div>
+        <div class="row"><span>Ananya Mishra (Family)</span><button class="toggle-btn" onclick="toast('Leave Approved')">Approve</button></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="acharya" data-s="attendance" data-title="MARK ATTENDANCE — VIII-A" data-sub="Srikanta Mishra • 28 Dec 2026">
+      <div class="card">Total Students: <strong>41</strong> | Present: <strong>38</strong> | Absent: <strong>3</strong> <span class="badge-ok">Submitted</span></div>
+      <div class="card">
+        <div class="row"><span>Roll 12 • Aayush Kumar Pradhan</span><button class="toggle-btn" onclick="toggleAtt(this)">PRESENT</button></div>
+        <div class="row"><span>Roll 02 • Abhilash Sahu</span><button class="toggle-btn" onclick="toggleAtt(this)">PRESENT</button></div>
+        <div class="row"><span>Roll 04 • Amit Kumar Das</span><button class="toggle-btn off" onclick="toggleAtt(this)">ABSENT</button></div>
+        <div class="row"><span>Roll 06 • Aryan Senapati</span><button class="toggle-btn off" onclick="toggleAtt(this)">ABSENT</button></div>
+        <div class="row"><span>Roll 08 • Deepa Naik</span><button class="toggle-btn" onclick="toggleAtt(this)">PRESENT</button></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="acharya" data-s="marks" data-title="MARKS & EXAMS ENTRY" data-sub="Class VIII-A • Sanskrit • Full Marks: 25">
+      <div class="card">Progress: <strong>38 / 41 Entered</strong> • 3 Pending • Due 30 Dec 2026</div>
+      <div class="card">
+        <div class="row"><span>12 Aayush Kumar Pradhan</span><input type="number" value="23" max="25" style="width:68px;margin:0;" /></div>
+        <div class="row"><span>02 Abhilash Sahu</span><input type="number" value="21" max="25" style="width:68px;margin:0;" /></div>
+        <div class="row"><span>03 Aditi Panda</span><input type="number" value="19" max="25" style="width:68px;margin:0;" /></div>
+        <div class="row"><span>07 Biswajit Raut</span><span class="badge-warn">Absent</span></div>
+        <button class="saffron-btn" onclick="toast('Submitted to Principal for verification')">Submit to Principal / Admin</button>
+      </div>
+    </section>
+
+    <section class="screen" data-p="acharya" data-s="broadcast" data-title="BROADCAST NOTICE / SMS" data-sub="Class VIII-A (41 Parents)">
+      <div class="card">
+        <div class="tile-title">Delivery Channels</div>
+        <div class="row"><span>App Notification</span><span class="badge-ok">Enabled</span></div>
+        <div class="row"><span>SMS Broadcast</span><span class="badge-ok">Enabled</span></div>
+        <label style="font-size:12px;font-weight:700;display:block;margin-top:8px;">Message</label>
+        <textarea rows="4">Dear Parents, Science Lab assignment is due tomorrow (29 Dec 2026). Ensure your child completes the practical file tonight. - S. Mishra, Acharya</textarea>
+        <button class="saffron-btn" onclick="toast('Broadcast sent to 41 parents')">SEND BROADCAST NOW</button>
+      </div>
+    </section>
+
+    <section class="screen" data-p="acharya" data-s="profile" data-title="ACHARYA PROFILE & ACCOUNT" data-sub="SSVM, SAMBALPUR">
+      <div class="card profile-row">
+        <div class="avatar">SM</div>
+        <div>
+          <strong>Srikanta Mishra</strong>
+          <div class="h-sub">Acharya • Emp ID: SSVM-T-104</div>
+          <span class="badge-ok">Active Service • Joined 2016</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><span>Contact</span><span>+91 94371 23456</span></div>
+        <div class="row"><span>Blood Group</span><span>O+</span></div>
+        <div class="row"><span>My Timetable & Periods</span><span>›</span></div>
+        <div class="row"><span>Payroll & Salary Slips</span><span>›</span></div>
+      </div>
+      <button class="outline-btn" onclick="location.href='index.html'">Sign Out / Exit Portal</button>
+    </section>
+
+    <!-- ================= PRINCIPAL PORTAL ================= -->
+    <section class="screen" data-p="principal" data-s="home" data-title="PRINCIPAL PORTAL" data-sub="Dr. Ramesh Chandra Sahu • SSVM-PRN-01">
+      <div class="maroon-card">
+        <div style="font-size:12px;font-weight:800;color:#ffd27d;">APPROVALS & ACADEMIC SUMMARY</div>
+        <div style="font-size:12px;margin-top:4px;">2 Teacher Leave Requests • 1 Marks Verification Pending</div>
+        <button class="gold-btn" onclick="openScreen('principal','academics')">REVIEW PENDING ITEMS →</button>
+      </div>
+      <div class="grid2">
+        <div class="tile"><div class="tile-title">1,248 Enrolled</div><div class="tile-sub">Nursery to X</div></div>
+        <div class="tile"><div class="tile-title">93.4% Present</div><div class="tile-sub">1,165 Students</div></div>
+        <div class="tile"><div class="tile-title">46 / 48 Teachers</div><div class="tile-sub">Active Today</div></div>
+        <div class="tile"><div class="tile-title">Portal Status</div><div class="tile-sub">Active (₹0 School Cost)</div></div>
+      </div>
+      <div class="grid2">
+        <div class="tile" onclick="openScreen('principal','staff')"><div class="tile-title">Staff & Acharya</div><div class="tile-sub">Leaves & attendance</div></div>
+        <div class="tile" onclick="openScreen('principal','students')"><div class="tile-title">Student Registry</div><div class="tile-sub">Nursery to X</div></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="principal" data-s="staff" data-title="STAFF & ACHARYA MANAGEMENT" data-sub="Total: 48 | Present: 46 | On Leave: 2">
+      <div class="card">
+        <div class="tile-title" style="margin-bottom:6px;">Leave Requests (2 Pending)</div>
+        <div class="row"><div><strong>Srikanta Mishra</strong><div class="h-sub">Casual • 30 Dec 2026</div></div><button class="toggle-btn" onclick="toast('Leave Approved')">Approve</button></div>
+        <div class="row"><div><strong>Pratima Mohanty</strong><div class="h-sub">Medical • 28–29 Dec</div></div><button class="toggle-btn" onclick="toast('Leave Approved')">Approve</button></div>
+      </div>
+      <div class="card">
+        <div class="tile-title" style="margin-bottom:6px;">Daily Staff Attendance (Today)</div>
+        <div class="row"><span>Srikanta Mishra • Sanskrit</span><span class="badge-ok">PRESENT</span></div>
+        <div class="row"><span>Pratima Mohanty • Odia</span><span class="badge-warn">ON LEAVE</span></div>
+        <div class="row"><span>Rajesh Kumar Das • Maths</span><span class="badge-ok">PRESENT</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="principal" data-s="students" data-title="STUDENT REGISTRY & ADMISSIONS" data-sub="Nursery to Class X • 1,248 Enrolled">
+      <div class="pills">
+        <button class="pill active">All (1,248)</button>
+        <button class="pill">Shishu Vatika</button>
+        <button class="pill">Prathamika</button>
+        <button class="pill">Madhyamika</button>
+      </div>
+      <div class="card"><strong>New Admission Enquiries: 14 Pending</strong></div>
+      <div class="card">
+        <div class="row"><span>Class X (Matric) • 120</span><span class="badge-ok">96% Present</span></div>
+        <div class="row"><span>Class IX • 118</span><span class="badge-ok">94% Present</span></div>
+        <div class="row"><span>Class VIII-A • 41</span><span class="badge-ok">92.7% Present</span></div>
+        <div class="row"><span>Class VII • 125</span><span class="badge-ok">95% Present</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="principal" data-s="academics" data-title="ACADEMICS & EXAMS OVERVIEW" data-sub="Marks Approval & BSE Board Prep">
+      <div class="maroon-card">
+        <div style="font-size:12px;font-weight:800;color:#ffd27d;">1 CLASS MARKS PENDING APPROVAL</div>
+        <div style="font-size:12px;margin-top:4px;">Class VIII-A • Unit Test-II (Sanskrit)</div>
+        <button class="gold-btn" onclick="toast('Marks verified & published')">VERIFY & PUBLISH →</button>
+      </div>
+      <div class="card">
+        <div class="row"><span>Class X Pre-Board (124)</span><span class="badge-ok">Published</span></div>
+        <div class="row"><span>Class IX Half-Yearly (118)</span><span class="badge-ok">Published</span></div>
+        <div class="row"><span>Class VIII-A Unit Test-II (41)</span><span class="badge-warn">Pending</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="principal" data-s="profile" data-title="PRINCIPAL PROFILE & SETTINGS" data-sub="SSVM Sambalpur, Odisha">
+      <div class="card profile-row">
+        <div class="avatar">DR</div>
+        <div>
+          <strong>Dr. Ramesh Chandra Sahu</strong>
+          <div class="h-sub">Pradhanacharya • ID: SSVM-PRN-01</div>
+        </div>
+      </div>
+      <div class="maroon-card">
+        <div style="font-size:12px;font-weight:800;color:#ffd27d;">PORTAL SUBSCRIPTION</div>
+        <div style="font-size:12px;margin-top:4px;">₹0 School Cost • Student-Subscription Model (₹599 setup + ₹99/mo)</div>
+      </div>
+      <div class="card">
+        <div class="row"><span>School Information & Logo</span><span>›</span></div>
+        <div class="row"><span>Contact Website Admin / Support</span><span>›</span></div>
+      </div>
+      <button class="outline-btn" onclick="location.href='index.html'">Sign Out / Exit Portal</button>
+    </section>
+
+    <!-- ================= SUPER ADMIN PORTAL ================= -->
+    <section class="screen" data-p="admin" data-s="home" data-title="SUPER ADMIN (FOUNDER)" data-sub="ID: DEV-OD-01 • Sambalpur">
+      <div class="maroon-card">
+        <div style="font-size:12px;font-weight:800;color:#ffd27d;">STUDENT SUBSCRIPTION REVENUE</div>
+        <div style="font-size:12px;margin-top:4px;">₹599 Setup + ₹99/month per Student • School fees separate</div>
+        <button class="gold-btn" onclick="openScreen('admin','billing')">OPEN BILLING CONSOLE →</button>
+      </div>
+      <div class="grid2">
+        <div class="tile"><div class="tile-title">4 Active Sites</div><div class="tile-sub">MainWP Network</div></div>
+        <div class="tile"><div class="tile-title">99.9% Online</div><div class="tile-sub">Cloud Status</div></div>
+        <div class="tile"><div class="tile-title">0 Open Tickets</div><div class="tile-sub">All Clear</div></div>
+        <div class="tile"><div class="tile-title">AutoPay Active</div><div class="tile-sub">Razorpay Webhook</div></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="admin" data-s="billing" data-title="SUBSCRIPTION BILLING" data-sub="Separate from School Tuition Fees">
+      <div class="maroon-card">
+        <div style="font-size:12px;font-weight:800;color:#ffd27d;">PRICING MODEL (LIVE)</div>
+        <div style="font-size:12px;margin-top:4px;">First-Time Onboarding: ₹599 • Renewal: ₹99/month</div>
+      </div>
+      <div class="card">
+        <div class="row"><span>Razorpay UPI AutoPay</span><span class="badge-ok">Connected</span></div>
+        <div class="row"><span>Grace Period Rule</span><span>3 Days</span></div>
+        <div class="row"><span>School Tuition Ledger</span><span>Isolated</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="admin" data-s="schools" data-title="MANAGED SCHOOL PORTALS" data-sub="MainWP • Active Sites: 4">
+      <div class="card">
+        <strong>SSVM Sambalpur</strong> <span class="badge-ok">ACTIVE ONLINE</span>
+        <div class="row"><span>Parent Portal</span><button class="switch" onclick="this.classList.toggle('off')"></button></div>
+        <div class="row"><span>Acharya Portal</span><button class="switch" onclick="this.classList.toggle('off')"></button></div>
+        <div class="row"><span>Principal Portal</span><button class="switch" onclick="this.classList.toggle('off')"></button></div>
+        <div class="row"><span>Razorpay API</span><button class="switch" onclick="this.classList.toggle('off')"></button></div>
+      </div>
+      <div class="card">
+        <div class="tile-title" style="margin-bottom:4px;">Other Sites in Network</div>
+        <div class="row"><span>SSVM Budharaja, Sambalpur</span><span class="badge-ok">Online</span></div>
+        <div class="row"><span>SSVM Town Branch, Jharsuguda</span><span class="badge-ok">Online</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="admin" data-s="tickets" data-title="SUPPORT & CHANGE REQUESTS" data-sub="Total 18 • Resolved 18 • Open 0">
+      <div class="card">
+        <div class="row"><span>#SSVM-TK-241 SMS Gateway Template</span><span class="badge-ok">Resolved</span></div>
+        <div class="row"><span>#SSVM-TK-239 Android PDF Receipt Fix</span><span class="badge-ok">Resolved</span></div>
+        <div class="row"><span>#SSVM-TK-235 Principal Marks Flow</span><span class="badge-ok">Resolved</span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-p="admin" data-s="profile" data-title="DEVELOPER ADMIN PROFILE" data-sub="ID: DEV-OD-01 • Super Admin">
+      <div class="maroon-card">
+        <strong>CLIENT ENVIRONMENT</strong>
+        <div style="font-size:12px;margin-top:4px;">SSVM Sambalpur • Production • Student Subscription Model</div>
+      </div>
+      <div class="card">
+        <div class="row"><span>API & Webhook Keys (Razorpay / SMS)</span><span>›</span></div>
+        <div class="row"><span>GitHub & WordPress Deployment</span><span>›</span></div>
+        <div class="row"><span>2FA & Session Security</span><span>›</span></div>
+        <div class="row"><span>Export Audit Logs</span><span>›</span></div>
+      </div>
+      <button class="outline-btn" onclick="location.href='index.html'">Sign Out / Exit Portal</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const navConfig = {
+      parent: [['home','Home'],['fee','Fee Pay'],['academics','Academics'],['notices','Notices'],['profile','Profile']],
+      acharya: [['home','Home'],['attendance','Attendance'],['marks','Marks'],['broadcast','Broadcast'],['profile','Profile']],
+      principal: [['home','Home'],['staff','Staff'],['students','Students'],['academics','Academics'],['profile','Profile']],
+      admin: [['home','Home'],['billing','Billing'],['schools','Schools'],['tickets','Tickets'],['profile','Profile']]
+    };
+    let curP = 'parent', curS = 'home';
+
+    function openScreen(p, s) {
+      curP = p; curS = s;
+      let active = null;
+      document.querySelectorAll('.screen').forEach(el => {
+        const match = el.dataset.p === p && el.dataset.s === s;
+        el.classList.toggle('active', match);
+        if (match) active = el;
+      });
+      if (active) {
+        document.getElementById('topTitle').textContent = active.dataset.title;
+        document.getElementById('topSub').textContent = active.dataset.sub;
+        document.getElementById('topBar').classList.toggle('saffron', active.dataset.saffron === '1');
+      }
+      document.querySelectorAll('.role-chip').forEach(c => c.classList.toggle('active', c.dataset.role === p));
+      document.getElementById('bottomNav').innerHTML = navConfig[p].map(([key, label]) =>
+        `<button class="bnav ${key === s ? 'active' : ''}" onclick="openScreen('${p}','${key}')">${label}</button>`
+      ).join('');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function toggleAtt(btn) {
+      const makeAbsent = !btn.classList.contains('off');
+      btn.classList.toggle('off', makeAbsent);
+      btn.textContent = makeAbsent ? 'ABSENT' : 'PRESENT';
+      toast('Marked ' + btn.textContent);
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => (t.style.display = 'none'), 2000);
+    }
+
+    document.querySelectorAll('.role-chip').forEach(btn => {
+      btn.addEventListener('click', () => openScreen(btn.dataset.role, 'home'));
+    });
+
+    const urlRole = new URLSearchParams(location.search).get('role');
+    openScreen(navConfig[urlRole] ? urlRole : 'parent', 'home');
+  </script>
+</body>
+</html>
