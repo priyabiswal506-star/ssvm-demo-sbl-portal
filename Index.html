@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">cz bl
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saraswati Shishu Vidya Mandir (SSVM), Sambalpur</title>
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --card: #ffffff;
+      --ink: #1e1916;
+      --muted: #675d55;
+      --saffron: #d65a00;
+      --gold: #e59a00;
+      --maroon: #6e1118;
+      --maroon-dark: #4f090f;
+      --border: #e8dccb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    /* Top announcement strip */
+    .strip {
+      background: var(--saffron);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px 10px;
+    }
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--maroon); color: #ffd97d;
+      display: grid; place-items: center; font-size: 10px; font-weight: 800; flex-shrink: 0;
+    }
+    .b-title { font-size: 12px; font-weight: 800; color: var(--maroon); line-height: 1.15; }
+    .b-sub { font-size: 10px; color: var(--muted); }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .apply-btn {
+      background: var(--gold); color: #1b140d; border: none;
+      border-radius: 6px; padding: 7px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .menu-btn {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 9px; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+
+    main { max-width: 480px; margin: 0 auto; }
+
+    /* PART 1: HERO & KEY STATS */
+    .hero {
+      background: linear-gradient(180deg, rgba(110,17,24,0.88), rgba(79,9,15,0.96));
+      color: #fff;
+      padding: 36px 18px 28px;
+    }
+    .hero h1 { font-size: 26px; margin: 0 0 8px; line-height: 1.2; }
+    .hero p { font-size: 13px; color: #f6e7d8; margin: 0 0 18px; }
+    .btn-saffron, .btn-outline-light {
+      display: block; width: 100%; text-align: center;
+      padding: 12px; border-radius: 8px; font-weight: 800; font-size: 13px;
+      margin-bottom: 10px; cursor: pointer; text-decoration: none;
+    }
+    .btn-saffron { background: var(--saffron); color: #fff; border: none; }
+    .btn-outline-light { background: transparent; color: #fff; border: 1.5px solid #fff; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat {
+      padding: 16px 12px; text-align: center;
+      border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      font-weight: 800; font-size: 13px; color: var(--maroon);
+    }
+    .stat:nth-child(2n) { border-right: none; }
+
+    /* SECTIONS */
+    section { padding: 18px 14px; }
+    .sec-title { font-size: 16px; font-weight: 800; color: var(--maroon); margin: 0 0 12px; }
+
+    /* PART 2: QUICK LINKS & WINGS */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .q-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer;
+    }
+    .q-icon { font-size: 20px; margin-bottom: 6px; }
+    .q-title { font-size: 13px; font-weight: 800; }
+    .q-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .wing-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; margin-bottom: 10px;
+    }
+    .wing-banner { height: 74px; background: #eedfcf; display: grid; place-items: center; color: var(--maroon); font-weight: 800; font-size: 12px; }
+    .wing-body { padding: 10px 12px; }
+    .wing-title { font-size: 13px; font-weight: 800; }
+    .wing-desc { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* PART 3: NOTICES & EVENTS */
+    .notice-card, .event-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .date-box {
+      width: 44px; border: 1px solid var(--border); border-radius: 8px;
+      text-align: center; overflow: hidden; flex-shrink: 0;
+    }
+    .d-m { background: var(--maroon); color: #fff; font-size: 9px; font-weight: 800; padding: 2px; }
+    .d-d { background: #fff; font-size: 14px; font-weight: 800; padding: 3px; }
+    .view-all {
+      display: inline-block; background: #fff; color: var(--saffron);
+      border: 1.5px solid var(--saffron); border-radius: 8px;
+      padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* PART 4: PRADHANACHARYA, CAMPUS & FOOTER */
+    .principal-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: center;
+    }
+    .p-avatar {
+      width: 64px; height: 64px; border-radius: 10px;
+      background: #e5d8c8; color: var(--maroon);
+      display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+    }
+    .campus-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .c-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px 6px 10px; text-align: center; font-size: 11px; font-weight: 700;
+    }
+    footer {
+      background: var(--maroon-dark); color: #fff; padding: 20px 16px 26px; font-size: 12px;
+    }
+    .wa-btn {
+      width: 100%; background: var(--saffron); color: #fff; border: none;
+      border-radius: 8px; padding: 12px; font-weight: 800; font-size: 13px;
+      margin: 14px 0 12px; cursor: pointer;
+    }
+
+    /* LOGIN PORTAL MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 480px;
+      border-radius: 20px 20px 0 0; padding: 18px 16px 24px;
+    }
+    .portal-btn {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; padding: 13px 14px; margin-bottom: 8px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 14px; font-weight: 700;
+      color: var(--ink); cursor: pointer;
+    }
+    .close-btn {
+      width: 100%; padding: 10px; border: none; border-radius: 10px;
+      background: #eee; font-weight: 700; cursor: pointer; margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="strip">Admissions Open for Session 2027–28 (Nursery to Class X) | Apply Online →</div>
+
+  <header>
+    <div class="brand">
+      <div class="logo">SSVM</div>
+      <div>
+        <div class="b-title">SARASWATI SHISHU VIDYA MANDIR</div>
+        <div class="b-sub">Affiliated to Shiksha Vikas Samiti, Odisha</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="apply-btn" onclick="openLogin()">LOGIN</button>
+      <button class="menu-btn" onclick="openLogin()" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PART 1: HERO & KEY STATS -->
+    <div class="hero">
+      <h1>Sanskaryukta Shiksha, Unnata Charitra.</h1>
+      <p>A premier institution from Shishu Vatika to Class X, nurturing excellence and cultural values in Sambalpur, Odisha.</p>
+      <button class="btn-saffron" onclick="alert('Online Admission Inquiry opened')">Apply for Admission</button>
+      <button class="btn-outline-light" onclick="document.getElementById('campus').scrollIntoView({behavior:'smooth'})">Explore Campus</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">Class Nursery to X</div>
+      <div class="stat">100% BSE Board Result</div>
+      <div class="stat">Shishu Vatika</div>
+      <div class="stat">Yoga, Sanskrit & Culture</div>
+    </div>
+
+    <!-- PART 2: QUICK LINKS & ACADEMIC WINGS -->
+    <section>
+      <div class="grid2">
+        <div class="q-card" onclick="document.getElementById('notices').scrollIntoView({behavior:'smooth'})">
+          <div class="q-icon">📄</div><div class="q-title">Notice Board</div><div class="q-sub">Circulars & Exam Dates</div>
+        </div>
+        <div class="q-card" onclick="openLogin()">
+          <div class="q-icon">💳</div><div class="q-title">Fee Structure</div><div class="q-sub">Nursery to Class X</div>
+        </div>
+        <div class="q-card" onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">
+          <div class="q-icon">📅</div><div class="q-title">Academic Calendar</div><div class="q-sub">BSE Odisha Schedule</div>
+        </div>
+        <div class="q-card" onclick="openLogin()">
+          <div class="q-icon">👨‍👩‍👧</div><div class="q-title">Portal Login</div><div class="q-sub">Parent, Acharya & Principal</div>
+        </div>
+      </div>
+
+      <h2 class="sec-title" style="margin-top:20px;">Academic Wings (Nursery to Class X)</h2>
+      <div class="grid2">
+        <div class="wing-card">
+          <div class="wing-banner">Shishu Vatika</div>
+          <div class="wing-body"><div class="wing-title">Nursery, Arun, Uday</div><div class="wing-desc">Play, music, sanskar & foundational learning.</div></div>
+        </div>
+        <div class="wing-card">
+          <div class="wing-banner">Prathamika</div>
+          <div class="wing-body"><div class="wing-title">Class I to V</div><div class="wing-desc">Language, mathematics, basic science & values.</div></div>
+        </div>
+      </div>
+      <div class="wing-card">
+        <div class="wing-banner">Madhyamika (Class VI to X)</div>
+        <div class="wing-body"><div class="wing-title">BSE Odisha Board Prep</div><div class="wing-desc">Focused science, mathematics, Sanskrit & social sciences.</div></div>
+      </div>
+    </section>
+
+    <!-- PART 3: NOTICES & UPCOMING EVENTS -->
+    <section id="notices" style="padding-top:4px;">
+      <h2 class="sec-title">Notice Board & Announcements</h2>
+      <div class="notice-card">
+        <div class="date-box"><div class="d-m">JAN</div><div class="d-d">05</div></div>
+        <div><strong>Class X (Matric) Test Examination Schedule</strong><div class="q-sub">Exam starts from 15 Jan 2027.</div></div>
+      </div>
+      <div class="notice-card">
+        <div class="date-box"><div class="d-m">JAN</div><div class="d-d">12</div></div>
+        <div><strong>Annual Saraswati Puja & Cultural Meet</strong><div class="q-sub">Puja starts at 8:30 AM in traditional uniform.</div></div>
+      </div>
+      <div class="notice-card">
+        <div class="date-box"><div class="d-m">JAN</div><div class="d-d">20</div></div>
+        <div><strong>Class Nursery to IX Final Exam Dates</strong><div class="q-sub">Detailed timetable published on notice board.</div></div>
+      </div>
+      <button class="view-all" onclick="openLogin()">View All Notices →</button>
+
+      <h2 class="sec-title" id="events" style="margin-top:20px;">Upcoming Events</h2>
+      <div class="event-card">
+        <div class="date-box"><div class="d-m">FEB</div><div class="d-d">10</div></div>
+        <div><strong>Annual Sports Meet & Yoga Day</strong><div class="q-sub">Inter-house sports competitions & yoga demonstrations.</div></div>
+      </div>
+      <div class="event-card">
+        <div class="date-box"><div class="d-m">FEB</div><div class="d-d">18</div></div>
+        <div><strong>Guru Purnima Utsav & Cultural Exhibition</strong><div class="q-sub">Student science models & cultural performances.</div></div>
+      </div>
+    </section>
+
+    <!-- PART 4: PRADHANACHARYA, CAMPUS & FOOTER -->
+    <section id="campus" style="padding-top:4px;">
+      <div class="principal-card">
+        <div class="p-avatar">DR</div>
+        <div>
+          <strong style="color:var(--maroon);">Pradhanacharya's Welcome</strong>
+          <div class="q-sub">Welcome to SSVM. We foster spiritual, cultural, and academic growth in every child.</div>
+          <div style="color:var(--saffron);font-size:12px;font-weight:800;margin-top:4px;">Read full message →</div>
+        </div>
+      </div>
+
+      <h2 class="sec-title" style="margin-top:18px;">Campus & Sanskar Life</h2>
+      <div class="campus-row">
+        <div class="c-tile">Science Lab</div>
+        <div class="c-tile">Prayer & Yoga</div>
+        <div class="c-tile">Sports Ground</div>
+      </div>
+    </section>
+
+    <footer>
+      <strong style="font-size:14px;">SARASWATI SHISHU VIDYA MANDIR</strong><br>
+      <span style="color:#f0d7d9;">Affiliated to Shiksha Vikas Samiti, Odisha (BSE Odisha)<br>Sambalpur, Odisha • Office: 0663-2400123</span>
+      <button class="wa-btn" onclick="alert('Opening WhatsApp Admission Inquiry')">Chat on WhatsApp / Admission Inquiry</button>
+      <div style="font-size:11px;color:#e0c1c4;">Copyright © 2026 SSVM Sambalpur. All rights reserved.</div>
+    </footer>
+  </main>
+
+  <!-- LOGIN PORTAL SELECTOR MODAL -->
+  <div class="modal-bg" id="loginModal" onclick="if(event.target===this) closeLogin()">
+    <div class="modal">
+      <div style="font-size:16px;font-weight:800;color:var(--maroon);margin-bottom:4px;">Select Your Portal Login</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">SSVM Sambalpur Unified Access</div>
+      <button class="portal-btn" onclick="alert('Open Parent / Student Portal')"><span>👨‍👩‍👧 Parent & Student Portal</span><span>→</span></button>
+      <button class="portal-btn" onclick="alert('Open Acharya (Teacher) Portal')"><span>👩‍🏫 Acharya (Teacher) Portal</span><span>→</span></button>
+      <button class="portal-btn" onclick="alert('Open Principal (Pradhanacharya) Portal')"><span>🎓 Principal Portal</span><span>→</span></button>
+      <button class="portal-btn" onclick="alert('Open Developer / Super Admin Console')"><span>🛠️ Super Admin Console</span><span>→</span></button>
+      <button class="close-btn" onclick="closeLogin()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openLogin() { document.getElementById('loginModal').classList.add('open'); }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
+  </script>
+</body>
+</html>
