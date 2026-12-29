@@ -179,11 +179,15 @@
       background: #fff; border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 2px 10px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    
     }
     .bnav {
       background: none; border: none; font-size: 10px; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       cursor: pointer; padding-top: 4px;
+      .b-ico { font-size: 16px; line-height: 1; }
+      
     }
     .bnav.active { color: var(--saffron); font-weight: 800; border-top: 2px solid var(--saffron); }
     .toast {
@@ -557,10 +561,10 @@
 
   <script>
     const navConfig = {
-      parent: [['home','Home'],['fee','Fee Pay'],['academics','Academics'],['notices','Notices'],['profile','Profile']],
-      acharya: [['home','Home'],['attendance','Attendance'],['marks','Marks'],['broadcast','Broadcast'],['profile','Profile']],
-      principal: [['home','Home'],['staff','Staff'],['students','Students'],['academics','Academics'],['profile','Profile']],
-      admin: [['home','Home'],['billing','Billing'],['schools','Schools'],['tickets','Tickets'],['profile','Profile']]
+        parent: [['home','🏠','Home'],['fee','💳','Fee Pay'],['academics','📚','Academics'],['notices','🔔','Notices'],['profile','👤','Profile']],
+  acharya: [['home','🏠','Home'],['attendance','✅','Attendance'],['marks','📝','Marks'],['broadcast','📢','Broadcast'],['profile','👤','Profile']],
+  principal: [['home','🏠','Home'],['staff','👨‍🏫','Staff'],['students','🎒','Students'],['academics','📚','Academics'],['profile','👤','Profile']],
+  admin: [['home','🏠','Home'],['billing','💰','Billing'],['schools','🏫','Schools'],['tickets','🎫','Tickets'],['profile','👤','Profile']]
     };
     let curP = 'parent', curS = 'home';
 
@@ -578,7 +582,10 @@
         document.getElementById('topBar').classList.toggle('saffron', active.dataset.saffron === '1');
       }
       document.querySelectorAll('.role-chip').forEach(c => c.classList.toggle('active', c.dataset.role === p));
-      document.getElementById('bottomNav').innerHTML = navConfig[p].map(([key, label]) =>
+      document.getElementById('bottomNav').innerHTML = navConfig[p].map(([key, ico, label]) =>
+      `<button class="bnav ${key === s ? 'active' : ''}" onclick="openScreen('${p}','${key}')"><span class="b-ico">${ico}</span><span>${label}</span></button>`
+    ).join('');
+                                                                 
         `<button class="bnav ${key === s ? 'active' : ''}" onclick="openScreen('${p}','${key}')">${label}</button>`
       ).join('');
       window.scrollTo({ top: 0, behavior: 'instant' });
