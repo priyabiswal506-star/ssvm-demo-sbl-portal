@@ -581,9 +581,11 @@ admin: [['home','🏠','Home'],['billing','💰','Billing'],['schools','🏫','S
         document.getElementById('topSub').textContent = active.dataset.sub;
         document.getElementById('topBar').classList.toggle('saffron', active.dataset.saffron === '1');
       }
-      document.querySelectorAll('.role-chip').forEach(c
+      document.querySelectorAll('.role-chip').forEach(c => c.classList.toggle('active', c.dataset.role === p));
       document.getElementById('bottomNav').innerHTML = navConfig[p].map(([k, i, l]) => '<button class="bnav ' + (k === s ? 'active' : '') + '" onclick="openScreen(\'' + p + '\',\'' + k + '\')"><span class="b-ico">' + i + '</span><span>' + l + '</span></button>').join('');
-                                                                                   
+                 window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    
     function toggleAtt(btn) {
       const makeAbsent = !btn.classList.contains('off');
       btn.classList.toggle('off', makeAbsent);
