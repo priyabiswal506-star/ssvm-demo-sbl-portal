@@ -560,54 +560,57 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const navConfig = {
-      parent: [['home','🏠','Home'],['fee','💳','Fee Pay'],['academics','📚','Academics'],['notices','🔔','Notices'],['profile','👤','Profile']],
-acharya: [['home','🏠','Home'],['attendance','✅','Attendance'],['marks','📝','Marks'],['broadcast','📢','Broadcast'],['profile','👤','Profile']],
-principal: [['home','🏠','Home'],['staff','👨‍🏫','Staff'],['students','🎒','Students'],['academics','📚','Academics'],['profile','👤','Profile']],
-admin: [['home','🏠','Home'],['billing','💰','Billing'],['schools','🏫','Schools'],['tickets','🎫','Tickets'],['profile','👤','Profile']]
-  
-    let curP = 'parent', curS = 'home'};
+const navConfig = {
+  parent: [['home','🏠','Home'],['fee','💳','Fee Pay'],['academics','📚','Academics'],['notices','🔔','Notices'],['profile','👤','Profile']],
+  acharya: [['home','🏠','Home'],['attendance','✅','Attendance'],['marks','📝','Marks'],['broadcast','📢','Broadcast'],['profile','👤','Profile']],
+  principal: [['home','🏠','Home'],['staff','👨‍🏫','Staff'],['students','🎒','Students'],['academics','📚','Academics'],['profile','👤','Profile']],
+  admin: [['home','🏠','Home'],['billing','💰','Billing'],['schools','🏫','Schools'],['tickets','🎫','Tickets'],['profile','👤','Profile']]
+};
 
-    function openScreen(p, s) {
-      curP = p; curS = s;
-      let active = null;
-      document.querySelectorAll('.screen').forEach(el => {
-        const match = el.dataset.p === p && el.dataset.s === s;
-        el.classList.toggle('active', match);
-        if (match) active = el;
-      });
-      if (active) {
-        document.getElementById('topTitle').textContent = active.dataset.title;
-        document.getElementById('topSub').textContent = active.dataset.sub;
-        document.getElementById('topBar').classList.toggle('saffron', active.dataset.saffron === '1');
-      }
-      document.querySelectorAll('.role-chip').forEach(c => c.classList.toggle('active', c.dataset.role === p));
-      document.getElementById('bottomNav').innerHTML = navConfig[p].map(([k, i, l]) => '<button class="bnav ' + (k === s ? 'active' : '') + '" onclick="openScreen(\'' + p + '\',\'' + k + '\')"><span class="b-ico">' + i + '</span><span>' + l + '</span></button>').join('');
-                 window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-    }
-    
-    function toggleAtt(btn) {
-      const makeAbsent = !btn.classList.contains('off');
-      btn.classList.toggle('off', makeAbsent);
-      btn.textContent = makeAbsent ? 'ABSENT' : 'PRESENT';
-      toast('Marked ' + btn.textContent);
-    }
+let curP = 'parent', curS = 'home';
 
-    function toast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(window._t);
-      window._t = setTimeout(() => (t.style.display = 'none'), 2000);
-    }
+function openScreen(p, s) {
+  curP = p;
+  curS = s;
+  let active = null;
+  document.querySelectorAll('.screen').forEach(el => {
+    const match = el.dataset.p === p && el.dataset.s === s;
+    el.classList.toggle('active', match);
+    if (match) active = el;
+  });
+  if (active) {
+    document.getElementById('topTitle').textContent = active.dataset.title;
+    document.getElementById('topSub').textContent = active.dataset.sub;
+    document.getElementById('topBar').classList.toggle('saffron', active.dataset.saffron === '1');
+  }
+  document.querySelectorAll('.role-chip').forEach(c => c.classList.toggle('active', c.dataset.role === p));
+  document.getElementById('bottomNav').innerHTML = navConfig[p].map(([k, i, l]) =>
+    '<button class="bnav ' + (k === s ? 'active' : '') + '" onclick="openScreen(\'' + p + '\',\'' + k + '\')"><span class="b-ico">' + i + '</span><span>' + l + '</span></button>'
+  ).join('');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
 
-    document.querySelectorAll('.role-chip').forEach(btn => {
-      btn.addEventListener('click', () => openScreen(btn.dataset.role, 'home'));
-    });
+function toggleAtt(btn) {
+  const makeAbsent = !btn.classList.contains('off');
+  btn.classList.toggle('off', makeAbsent);
+  btn.textContent = makeAbsent ? 'ABSENT' : 'PRESENT';
+  toast('Marked ' + btn.textContent);
+}
 
-    const urlRole = new URLSearchParams(location.search).get('role');
-    openScreen(navConfig[urlRole] ? urlRole : 'parent', 'home');
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { t.style.display = 'none'; }, 2000);
+}
+
+document.querySelectorAll('.role-chip').forEach(btn => {
+  btn.addEventListener('click', () => openScreen(btn.dataset.role, 'home'));
+});
+
+const urlRole = new URLSearchParams(location.search).get('role');
+openScreen(navConfig[urlRole] ? urlRole : 'parent', 'home');
   </script>
 </body>
 </html>
