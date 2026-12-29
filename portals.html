@@ -582,10 +582,8 @@ admin: [['home','🏠','Home'],['billing','💰','Billing'],['schools','🏫','S
         document.getElementById('topBar').classList.toggle('saffron', active.dataset.saffron === '1');
       }
       document.querySelectorAll('.role-chip').forEach(c
-      document.getElementById('bottomNav').innerHTML = navConfig[p].map(([key, ico, label]) =>
-      `<button class="bnav ${key === s ? 'active' : ''}" onclick="openScreen('${p}','${key}')"><span class="b-ico">${ico}</span><span>${label}</span></button>`
-    ).join('');
-      
+      document.getElementById('bottomNav').innerHTML = navConfig[p].map(([k, i, l]) => '<button class="bnav ' + (k === s ? 'active' : '') + '" onclick="openScreen(\'' + p + '\',\'' + k + '\')"><span class="b-ico">' + i + '</span><span>' + l + '</span></button>').join('');
+                                                                                   
     function toggleAtt(btn) {
       const makeAbsent = !btn.classList.contains('off');
       btn.classList.toggle('off', makeAbsent);
